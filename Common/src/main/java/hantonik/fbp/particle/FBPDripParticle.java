@@ -299,7 +299,7 @@ public class FBPDripParticle extends DripParticle implements IFBPParticleRendere
         if (this.level.isLoaded(pos))
             j = this.level.getLightEngine().getRawBrightness(pos, 0);
 
-        var blockLight = this.lightLevel == -1 ? (float) this.state.getLightEmission() : Mth.clamp(this.lightLevel, 0, 15);
+        var blockLight = this.lightLevel == -1 ? (float) this.state.getLightEmission() : Math.clamp(this.lightLevel, 0, 15);
 
         return (int) Mth.lerp(blockLight / 15.0F, i == 0 ? j : i, 240);
     }

@@ -2,7 +2,7 @@ import net.darkhax.curseforgegradle.Constants as CFConstants
 import net.darkhax.curseforgegradle.TaskPublishCurseForge
 
 plugins {
-	id 'net.fabricmc.fabric-loom' version '1.17.+'
+	id 'net.fabricmc.fabric-loom' version '1.19.+'
 }
 
 base {

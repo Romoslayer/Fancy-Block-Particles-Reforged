@@ -21,13 +21,13 @@ issueTrackerURL="https://github.com/Romoslayer/Fancy-Block-Particles-Reforged/is
 [[dependencies.fbp]]
     modId="neoforge"
     type="required"
-    versionRange="[26.3.0.0,)"
+    versionRange="[26.4.0.0,)"
     ordering="NONE"
     side="CLIENT"
 
 [[dependencies.fbp]]
     modId="minecraft"
     type="required"
-    versionRange="[26.3,26.4)"
+    versionRange="[26.4,26.5)"
     ordering="NONE"
     side="CLIENT"

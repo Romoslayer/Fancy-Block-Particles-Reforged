@@ -4,9 +4,10 @@ import hantonik.fbp.FancyBlockParticles;
 import hantonik.fbp.util.BlacklistMode;
 import lombok.Getter;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import org.jetbrains.annotations.Nullable;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.WidgetSprites;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 
@@ -22,6 +23,10 @@ public class FBPBlacklistButton extends Button {
     @Getter
     private final BlacklistMode blacklistMode;
 
+    // The fast blacklist screen hides the real cursor and hovers buttons with its own indicator instead
+    @Nullable
+    private int[] indicatorPosition;
+
     public FBPBlacklistButton(int x, int y, boolean particle, BlacklistMode blacklistMode, OnPress onPress) {
         super(x, y, 60, 60, Component.empty(), onPress, Button.DEFAULT_NARRATION);
 
@@ -29,10 +34,18 @@ public class FBPBlacklistButton extends Button {
         this.blacklistMode = blacklistMode;
     }
 
+    public void setIndicatorPosition(int x, int y) {
+        this.indicatorPosition = new int[] { x, y };
+    }
+
     @Override
-    protected void extractContents(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
-        graphics.blitSprite(RenderPipelines.GUI_TEXTURED, Identifier.tryBuild(FancyBlockParticles.MOD_ID, "blacklist/button_background_" + this.blacklistMode.name().toLowerCase(Locale.ENGLISH)), this.getX(), this.getY(), 60, 60);
-        graphics.blitSprite(RenderPipelines.GUI_TEXTURED, OPTION_SPRITE.get(true, this.particle), (int) (this.getX() + this.width / 2.0F - 22.5F + (this.particle ? 0.0F : 2.0F)), (int) (this.getY() + (float) this.height / 2 - 22.5F), 45, 45);
+    protected void extractContents(GuiGraphicsExtractor graphics) {
+        // Vanilla computes hover from the real mouse just before this; recompute it from the indicator, as 26.3 did
+        if (this.indicatorPosition != null)
+            this.isHovered = graphics.containsPointInScissor(this.indicatorPosition[0], this.indicatorPosition[1]) && this.areCoordinatesInRectangle(this.indicatorPosition[0], this.indicatorPosition[1]);
+
+        graphics.blitSprite(GuiPipeline.TEXTURED, Identifier.tryBuild(FancyBlockParticles.MOD_ID, "blacklist/button_background_" + this.blacklistMode.name().toLowerCase(Locale.ENGLISH)), this.getX(), this.getY(), 60, 60);
+        graphics.blitSprite(GuiPipeline.TEXTURED, OPTION_SPRITE.get(true, this.particle), (int) (this.getX() + this.width / 2.0F - 22.5F + (this.particle ? 0.0F : 2.0F)), (int) (this.getY() + (float) this.height / 2 - 22.5F), 45, 45);
     }
 
     @Override

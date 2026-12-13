@@ -43,7 +43,7 @@ public class FBPTrailParticle extends TrailParticle implements IKillableParticle
 
         this.lifetime = (int) FBPConstants.RANDOM.nextFloat(Math.min(FancyBlockParticles.CONFIG.trail.getMinLifetime(), FancyBlockParticles.CONFIG.trail.getMaxLifetime()), Math.max(FancyBlockParticles.CONFIG.trail.getMinLifetime(), FancyBlockParticles.CONFIG.trail.getMaxLifetime()) + 0.5F);
 
-        this.multiplier = FancyBlockParticles.CONFIG.trail.isRandomFadingSpeed() ? Mth.clamp(FBPConstants.RANDOM.nextFloat(0.5F, 0.9F), 0.6F, 0.8F) : 0.75F;
+        this.multiplier = FancyBlockParticles.CONFIG.trail.isRandomFadingSpeed() ? Math.clamp(FBPConstants.RANDOM.nextFloat(0.5F, 0.9F), 0.6F, 0.8F) : 0.75F;
 
         this.scale(1.0F);
     }
@@ -115,7 +115,7 @@ public class FBPTrailParticle extends TrailParticle implements IKillableParticle
 
     @Override
     public int getLightCoords(float partialTick) {
-        var factor = Mth.clamp((this.age + partialTick) / this.lifetime, 0.0F, 1.0F);
+        var factor = Math.clamp((this.age + partialTick) / this.lifetime, 0.0F, 1.0F);
 
         var i = super.getLightCoords(partialTick);
         var j = i & 255;

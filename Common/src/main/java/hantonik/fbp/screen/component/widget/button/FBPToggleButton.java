@@ -45,7 +45,7 @@ public class FBPToggleButton extends Button {
     }
 
     @Override
-    protected void extractContents(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
+    protected void extractContents(GuiGraphicsExtractor graphics) {
         super.active = this.active.getAsBoolean();
 
         this.extractDefaultSprite(graphics);

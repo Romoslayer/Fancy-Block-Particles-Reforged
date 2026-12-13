@@ -38,7 +38,7 @@ public final class FBPFabric implements ClientModInitializer {
             KeyMappingHelper.registerKeyMapping(mapping);
 
         ClientTickEvents.END_CLIENT_TICK.register(FancyBlockParticles::postClientTick);
-        HudElementRegistry.addFirst(Identifier.fromNamespaceAndPath(FancyBlockParticles.MOD_ID, "hud"), (graphics, _) -> FancyBlockParticles.onRenderHud(graphics));
+        HudElementRegistry.addFirst(Identifier.fromNamespaceAndPath(FancyBlockParticles.MOD_ID, "hud"), FancyBlockParticles::onRenderHud);
         ScreenEvents.AFTER_INIT.register((_, screen, _, _) -> {
             if (screen instanceof PauseScreen)
                 FancyBlockParticles.onClientPause(screen);

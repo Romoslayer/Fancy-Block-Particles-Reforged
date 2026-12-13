@@ -66,8 +66,8 @@ public class FBPRainParticle extends WaterDropParticle implements IFBPParticleRe
         var color = this.level.environmentAttributes().getValue(EnvironmentAttributes.SKY_COLOR, Minecraft.getInstance().gameRenderer.mainCamera().position());
 
         this.rCol = color.x();
-        this.gCol = Mth.clamp(color.y() + 0.1F, 0.1F, 1.0F);
-        this.bCol = Mth.clamp(color.z() + 0.5F, 0.5F, 1.0F);
+        this.gCol = Math.clamp(color.y() + 0.1F, 0.1F, 1.0F);
+        this.bCol = Math.clamp(color.z() + 0.5F, 0.5F, 1.0F);
 
         this.alpha = FancyBlockParticles.CONFIG.rain.getTransparency();
 

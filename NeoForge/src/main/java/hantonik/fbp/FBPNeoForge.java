@@ -38,7 +38,7 @@ public final class FBPNeoForge {
         FancyBlockParticles.LOGGER.info(FancyBlockParticles.SETUP_MARKER, "Starting client setup...");
 
         NeoForge.EVENT_BUS.addListener(this::postClientTick);
-        NeoForge.EVENT_BUS.addListener(this::postRenderGuiLayer);
+        NeoForge.EVENT_BUS.addListener(this::postRenderHud);
         NeoForge.EVENT_BUS.addListener(this::postClientPauseChange);
         NeoForge.EVENT_BUS.addListener(this::postScreenInit);
         NeoForge.EVENT_BUS.addListener(this::onClientLoggingIn);
@@ -64,7 +64,7 @@ public final class FBPNeoForge {
         FancyBlockParticles.postClientTick(Minecraft.getInstance());
     }
 
-    private void postRenderGuiLayer(final RenderGuiLayerEvent.Post event) {
+    private void postRenderHud(final RenderHudEvent.Post event) {
         FancyBlockParticles.onRenderHud(event.getGuiGraphics());
     }
 

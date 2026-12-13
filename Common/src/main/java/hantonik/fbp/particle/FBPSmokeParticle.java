@@ -61,6 +61,11 @@ public class FBPSmokeParticle extends SmokeParticle implements IKillableParticle
             public TextureAtlasSprite first() {
                 return this.get(0, 0);
             }
+
+            @Override
+            public int size() {
+                return 1;
+            }
         });
 
         this.xd = xd;
@@ -113,7 +118,7 @@ public class FBPSmokeParticle extends SmokeParticle implements IKillableParticle
         for (var i = 0; i < FBPConstants.CUBE_NORMALS.length; i++)
             this.rotatedNormal[i] = FBPConstants.CUBE_NORMALS[i].rotate(this.rotation, new Vector3f());
 
-        this.multiplier = FancyBlockParticles.CONFIG.smoke.isRandomFadingSpeed() ? Mth.clamp(FBPConstants.RANDOM.nextFloat(0.55F, 1.15F), 0.7F, 1.0F) : 0.75F;
+        this.multiplier = FancyBlockParticles.CONFIG.smoke.isRandomFadingSpeed() ? Math.clamp(FBPConstants.RANDOM.nextFloat(0.55F, 1.15F), 0.7F, 1.0F) : 0.75F;
 
         this.scale(1.0F);
     }
@@ -306,7 +311,7 @@ public class FBPSmokeParticle extends SmokeParticle implements IKillableParticle
 
             var particle = new FBPSmokeParticle(level, x, y, z, xd, yd, zd, this.scale);
 
-            particle.setColor(Mth.clamp(particle.rCol + 0.1F, 0.1F, 1.0F), Mth.clamp(particle.gCol + 0.1F, 0.1F, 1.0F), Mth.clamp(particle.bCol + 0.1F, 0.1F, 1.0F));
+            particle.setColor(Math.clamp(particle.rCol + 0.1F, 0.1F, 1.0F), Math.clamp(particle.gCol + 0.1F, 0.1F, 1.0F), Math.clamp(particle.bCol + 0.1F, 0.1F, 1.0F));
 
             return particle;
         }

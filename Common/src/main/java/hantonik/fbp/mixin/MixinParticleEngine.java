@@ -11,7 +11,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.*;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
-import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.attribute.EnvironmentAttributes;
 import net.minecraft.world.item.Items;
@@ -123,8 +122,8 @@ public abstract class MixinParticleEngine {
                         var color = this.level.environmentAttributes().getValue(EnvironmentAttributes.SKY_COLOR, Minecraft.getInstance().gameRenderer.mainCamera().position());
 
                         rCol = color.x();
-                        gCol = Mth.clamp(color.y() + 0.1F, 0.1F, 1.0F);
-                        bCol = Mth.clamp(color.z() + 0.5F, 0.5F, 1.0F);
+                        gCol = Math.clamp(color.y() + 0.1F, 0.1F, 1.0F);
+                        bCol = Math.clamp(color.z() + 0.5F, 0.5F, 1.0F);
                     }
 
                     if (options == ParticleTypes.DRIPPING_DRIPSTONE_WATER)
@@ -181,7 +180,7 @@ public abstract class MixinParticleEngine {
         }
 
         if (callback.getReturnValue() instanceof BreakingItemParticle original) {
-            if (options.getType() == ParticleTypes.ITEM_SNOWBALL || options instanceof ItemParticleOption data && data.getItem().is(Items.SNOWBALL)) {
+            if (options instanceof ItemParticleOption data && data.getItem().is(Items.SNOWBALL)) {
                 var mode = FancyBlockParticles.CONFIG.getBlockParticlesMode(Blocks.SNOW);
 
                 if (mode != BlacklistMode.VANILLA)

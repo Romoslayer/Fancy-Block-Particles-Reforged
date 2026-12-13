@@ -40,8 +40,8 @@ public abstract class MixinClientLevel extends Level {
     @Final
     private Minecraft minecraft;
 
-    protected MixinClientLevel(WritableLevelData levelData, ResourceKey<Level> dimension, RegistryAccess registryAccess, Holder<DimensionType> dimensionTypeHolder, boolean isClientSide, boolean isDebug, long biomeZoomSeed, int maxChainedNeighborUpdates) {
-        super(levelData, dimension, registryAccess, dimensionTypeHolder, isClientSide, isDebug, biomeZoomSeed, maxChainedNeighborUpdates);
+    protected MixinClientLevel(WritableLevelData levelData, ResourceKey<Level> dimension, RegistryAccess registryAccess, Holder<DimensionType> dimensionTypeHolder, boolean isClientSide, int maxChainedNeighborUpdates) {
+        super(levelData, dimension, registryAccess, dimensionTypeHolder, isClientSide, maxChainedNeighborUpdates);
     }
 
     @Inject(at = @At("HEAD"), method = "addDestroyBlockEffect", cancellable = true)

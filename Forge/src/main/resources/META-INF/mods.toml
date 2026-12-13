@@ -1,5 +1,5 @@
 modLoader="javafml"
-loaderVersion="[66,)"
+loaderVersion="[67,)"
 license="GPLv3"
 issueTrackerURL="https://github.com/Romoslayer/Fancy-Block-Particles-Reforged/issues"
 clientSideOnly=true
@@ -19,13 +19,13 @@ clientSideOnly=true
 [[dependencies.fbp]]
     modId="forge"
     mandatory=true
-    versionRange="[66,)"
+    versionRange="[67,)"
     ordering="NONE"
     side="CLIENT"
 
 [[dependencies.fbp]]
     modId="minecraft"
     mandatory=true
-    versionRange="[26.3,26.4)"
+    versionRange="[26.4,26.5)"
     ordering="NONE"
     side="CLIENT"

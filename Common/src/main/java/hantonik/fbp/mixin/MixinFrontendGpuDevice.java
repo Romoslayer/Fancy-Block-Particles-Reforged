@@ -16,18 +16,18 @@ public abstract class MixinFrontendGpuDevice {
     @Final
     @Mutable
     @Shadow
-    public static boolean STRICT_VALIDATION;
+    public boolean strictValidation;
 
-    @Inject(method = "<clinit>", at = @At("TAIL"))
-    private static void init(CallbackInfo callback) {
+    // 26.4 turned the static STRICT_VALIDATION into a per-device field, set from GpuDebugOptions in the constructor
+    @Inject(method = "<init>", at = @At("TAIL"))
+    private void init(CallbackInfo callback) {
         try {
             Services.class.getClassLoader().loadClass("net.irisshaders.iris.api.v0.IrisApi");
 
-            STRICT_VALIDATION = false;
-        } catch (ClassNotFoundException e) {
-            STRICT_VALIDATION = true;
+            this.strictValidation = false;
+        } catch (ClassNotFoundException ignored) {
         }
 
-        LogManager.getLogger("FrontendGpuDevice").info("Setting RenderPearl's FrontendGpuDevice.STRICT_VALIDATION to [{}]", STRICT_VALIDATION);
+        LogManager.getLogger("FrontendGpuDevice").info("Setting RenderPearl's FrontendGpuDevice.strictValidation to [{}]", this.strictValidation);
     }
 }

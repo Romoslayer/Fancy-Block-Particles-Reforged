@@ -189,7 +189,7 @@ public class FBPFlameParticle extends FlameParticle implements IKillableParticle
 
     @Override
     public int getLightCoords(float partialTick) {
-        var factor = Mth.clamp((this.age + partialTick) / this.lifetime, 0.0F, 1.0F);
+        var factor = Math.clamp((this.age + partialTick) / this.lifetime, 0.0F, 1.0F);
 
         var i = super.getLightCoords(partialTick);
         var j = i & 255;

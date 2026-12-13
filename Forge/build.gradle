@@ -46,7 +46,8 @@ dependencies {
 
     compileOnly "io.github.llamalad7:mixinextras-common:$mixin_extras_version"
 
-    runtimeOnly "maven.modrinth:spark:$spark_version-forge"
+    // spark 1.10.202-forge, its only 26.4 Forge build, fails to load on Forge 67 ("Missing @SubscribeEvent annotation")
+    // runtimeOnly "maven.modrinth:spark:$spark_version-forge"
 
     compileOnly "org.projectlombok:lombok:$lombok_version"
     annotationProcessor "org.projectlombok:lombok:$lombok_version"

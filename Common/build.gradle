@@ -2,6 +2,16 @@ apply plugin: 'org.spongepowered.gradle.vanilla'
 
 println "Using Minecraft: $mc_version"
 
+repositories {
+    // 26.4 depends on Mojang-patched libraries (e.g. lz4-java 1.12.1-mojang) that only Mojang hosts
+    maven {
+        url 'https://libraries.minecraft.net'
+        content {
+            includeVersionByRegex '.*', '.*', '.*-mojang'
+        }
+    }
+}
+
 minecraft {
     version mc_version
 

@@ -10,12 +10,11 @@ import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.WidgetSprites;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.KeyEvent;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
-import net.minecraft.util.Mth;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.state.BlockState;
@@ -96,16 +95,16 @@ public class FBPFastBlacklistScreen extends Screen {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
+    public void extractRenderState(GuiGraphicsExtractor graphics) {
         this.extractMenuBackground(graphics);
 
         var x = this.width / 2;
         var y = this.height / 2;
 
-        mouseX = Mth.clamp(mouseX, this.animationButton.getX() + 30, this.particleButton.getX() + 30);
-        mouseY = y + 35;
+        var mouseX = Math.clamp(graphics.mouseX(), this.animationButton.getX() + 30, this.particleButton.getX() + 30);
+        var mouseY = y + 35;
 
-        graphics.blitSprite(RenderPipelines.GUI_TEXTURED, INDICATOR_BACKGROUND_SPRITE, this.animationButton.getX() + 30, this.animationButton.getY() + 30 - 10, 200, 20);
+        graphics.blitSprite(GuiPipeline.TEXTURED, INDICATOR_BACKGROUND_SPRITE, this.animationButton.getX() + 30, this.animationButton.getY() + 30 - 10, 200, 20);
         graphics.centeredText(this.font, Component.literal("<").withStyle(this.animationButton.active ? ChatFormatting.GREEN : ChatFormatting.RED).append("             ").append(Component.literal(">").withStyle(this.particleButton.active ? ChatFormatting.GREEN : ChatFormatting.RED)), this.animationButton.getX() + 30 + 100, this.animationButton.getY() + 30 - 4, -1);
 
         graphics.centeredText(this.font, this.title.copy().withStyle(ChatFormatting.BOLD, ChatFormatting.GREEN), x, 10, -1);
@@ -138,11 +137,14 @@ public class FBPFastBlacklistScreen extends Screen {
 
         graphics.pose().popMatrix();
 
-        this.animationButton.extractRenderState(graphics, mouseX, mouseY, partialTick);
-        this.particleButton.extractRenderState(graphics, mouseX, mouseY, partialTick);
+        this.animationButton.setIndicatorPosition(mouseX, mouseY);
+        this.particleButton.setIndicatorPosition(mouseX, mouseY);
+
+        this.animationButton.extractRenderState(graphics);
+        this.particleButton.extractRenderState(graphics);
 
         var hovered = this.animationButton.isHovered() ? this.animationButton : (this.particleButton.isHovered() ? this.particleButton : null);
-        graphics.blitSprite(RenderPipelines.GUI_TEXTURED, INDICATOR_SPRITES.get(true, hovered != null && !hovered.active), mouseX - 20 / 2, mouseY - 20 / 2, 20, 20);
+        graphics.blitSprite(GuiPipeline.TEXTURED, INDICATOR_SPRITES.get(true, hovered != null && !hovered.active), mouseX - 20 / 2, mouseY - 20 / 2, 20, 20);
     }
 
     @Override
