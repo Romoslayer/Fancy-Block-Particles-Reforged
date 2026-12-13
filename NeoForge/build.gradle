@@ -69,8 +69,6 @@ dependencies {
     compileOnly "net.caffeinemc:sodium-neoforge-mod:$sodium_version+mc$mc_version"
     runtimeOnly "net.caffeinemc:sodium-neoforge:$sodium_version+mc$mc_version"
 
-//    compileOnly "maven.modrinth:oculus:$oculus_version"
-
     runtimeOnly "maven.modrinth:spark:$spark_version-neoforge"
 
     compileOnly "org.projectlombok:lombok:$lombok_version"
